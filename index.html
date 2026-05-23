@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JASTEB DANZ STURR 🔥</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+        :root { --primary: #00b4ff; }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #0a2540 0%, #00121f 100%);
+            color: white;
+            min-height: 100vh;
+        }
+
+        .ocean-bg {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(transparent, rgba(0,100,200,0.3)), 
+                        url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e') center/cover;
+            z-index: -2; filter: brightness(0.75);
+        }
+
+        .overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(45deg, rgba(0,20,50,0.85), rgba(0,40,100,0.75));
+            z-index: -1;
+        }
+
+        header { text-align: center; padding: 2rem 1rem; background: rgba(0,0,0,0.6); border-bottom: 3px solid var(--primary); }
+        .logo { font-size: 2.8rem; font-weight: 700; background: linear-gradient(90deg, #00b4ff, #00ffcc); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+
+        .container { max-width: 1100px; margin: 0 auto; padding: 2rem 1rem; }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .card {
+            background: rgba(255,255,255,0.08);
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(0,180,255,0.3);
+            border-radius: 20px;
+            padding: 1.8rem;
+            text-align: center;
+            transition: all 0.4s;
+        }
+
+        .card:hover { transform: translateY(-15px); border-color: #00b4ff; box-shadow: 0 20px 40px rgba(0,180,255,0.4); }
+
+        .price { font-size: 2.5rem; font-weight: 700; color: #00ffcc; margin: 1rem 0; }
+        .result { font-size: 1.3rem; margin-bottom: 1.5rem; color: #a0f0ff; }
+
+        .buy-btn {
+            background: linear-gradient(45deg, #00b4ff, #00ffcc);
+            color: black;
+            border: none;
+            padding: 14px 40px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        .payment-section {
+            background: rgba(255,255,255,0.08);
+            border: 2px solid rgba(0,180,255,0.3);
+            border-radius: 20px;
+            padding: 2rem;
+            margin: 3rem 0;
+            text-align: center;
+        }
+
+        .payment-options {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 1rem;
+        }
+
+        .payment-option {
+            padding: 12px 25px;
+            background: rgba(0,180,255,0.1);
+            border: 2px solid transparent;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .payment-option.active {
+            border-color: #00ffcc;
+            background: rgba(0,255,200,0.15);
+        }
+
+        .error-msg {
+            color: #ff4444;
+            background: rgba(255,0,0,0.1);
+            padding: 15px;
+            border-radius: 12px;
+            margin: 15px 0;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="ocean-bg"></div>
+    <div class="overlay"></div>
+
+    <header>
+        <h1 class="logo">JASTEB DANZ STURR 🔥</h1>
+    </header>
+
+    <div class="container">
+        <h2 style="text-align:center; font-size:2.2rem; margin:2rem 0 1rem; color:#00ffcc;">Pilih Paket Jasteb</h2>
+
+        <div class="pricing-grid">
+            <div class="card">
+                <h3>PAKET 1K</h3>
+                <div class="price">Rp 1.000</div>
+                <div class="result">25 RESULT</div>
+                <button class="buy-btn" onclick="orderNow(1000, '1K', '25 Result')">Pesan Sekarang</button>
+            </div>
+            <div class="card">
+                <h3>PAKET 2K</h3>
+                <div class="price">Rp 2.000</div>
+                <div class="result">35 RESULT</div>
+                <button class="buy-btn" onclick="orderNow(2000, '2K', '35 Result')">Pesan Sekarang</button>
+            </div>
+            <div class="card">
+                <h3>PAKET 3K</h3>
+                <div class="price">Rp 3.000</div>
+                <div class="result">45 RESULT</div>
+                <button class="buy-btn" onclick="orderNow(3000, '3K', '45 Result')">Pesan Sekarang</button>
+            </div>
+            <div class="card">
+                <h3>PAKET 4K</h3>
+                <div class="price">Rp 4.000</div>
+                <div class="result">55 RESULT</div>
+                <button class="buy-btn" onclick="orderNow(4000, '4K', '55 Result')">Pesan Sekarang</button>
+            </div>
+            <div class="card">
+                <h3>PAKET 5K</h3>
+                <div class="price">Rp 5.000</div>
+                <div class="result">65 RESULT</div>
+                <button class="buy-btn" onclick="orderNow(5000, '5K', '65 Result')">Pesan Sekarang</button>
+            </div>
+        </div>
+
+        <div class="payment-section">
+            <h2>💳 Pilih Metode Pembayaran</h2>
+            <div class="payment-options" id="paymentOptions">
+                <div class="payment-option" data-method="DANA">DANA</div>
+                <div class="payment-option" data-method="GOPAY">GOPAY</div>
+                <div class="payment-option" data-method="SHOPEEPAY">SHOPEEPAY</div>
+                <div class="payment-option" data-method="QRIS">QRIS</div>
+            </div>
+            <div class="error-msg" id="errorMsg">❌ Masa bayar pake doa 🗿<br><small>Pilih metode pembayaran dulu!</small></div>
+        </div>
+
+        <div style="text-align:center; margin:3rem 0;">
+            <a href="https://wa.me/6285188661671" target="_blank" style="background:#25D366; color:white; padding:15px 35px; border-radius:50px; text-decoration:none; font-weight:600;">📱 Hubungi Admin</a>
+        </div>
+    </div>
+
+    <script>
+        let selectedPayment = "";
+
+        document.querySelectorAll('.payment-option').forEach(option => {
+            option.addEventListener('click', () => {
+                document.querySelectorAll('.payment-option').forEach(opt => opt.classList.remove('active'));
+                option.classList.add('active');
+                selectedPayment = option.getAttribute('data-method');
+            });
+        });
+
+        function orderNow(harga, paket, result) {
+            const errorMsg = document.getElementById('errorMsg');
+
+            if (!selectedPayment) {
+                errorMsg.style.display = 'block';
+                setTimeout(() => errorMsg.style.display = 'none', 4000);
+                return;
+            }
+
+            // Teks pesan baru sesuai request
+            const message = `*PESANAN JASTEB DANZ STURR 🔥*%0A%0A` +
+                            `📦 *Paket:* ${paket}%0A` +
+                            `🎁 *Result:* ${result}%0A` +
+                            `💰 *Pembayaran:* ${selectedPayment}%0A` +
+                            `💵 *Harga:* Rp ${harga.toLocaleString('id-ID')}%0A` +
+                            `────────────────────────────────%0A` +
+                            `✅ Mohon dicek, terima kasih!%0A%0A` +
+                            `🔥 JASTEB DANZ STURR`;
+
+            window.open(`https://wa.me/6285188661671?text=${message}`, '_blank');
+
+            // Notifikasi
+            const notif = document.createElement('div');
+            notif.style.cssText = `position:fixed;top:20px;left:50%;transform:translateX(-50%);background:#00ff88;color:black;padding:15px 30px;border-radius:50px;font-weight:bold;z-index:1000;`;
+            notif.textContent = '✅ Pesan terkirim ke WhatsApp!';
+            document.body.appendChild(notif);
+            setTimeout(() => notif.remove(), 2500);
+        }
+    </script>
+</body>
+</html>html>
